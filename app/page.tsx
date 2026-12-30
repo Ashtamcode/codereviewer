@@ -1,14 +1,16 @@
-import Image from "next/image";
-import { Button } from "@/components/ui/button";
 import { requireAuth } from "@/module/auth/utils/auth-utls";
-import Logout from "@/module/auth/components/logout";
-export default async function Home() {
+import { redirect } from "next/navigation";
+import { Suspense } from "react";
+
+async function HomeRedirect(): Promise<never> {
   await requireAuth()
+  redirect("/dashboard")
+}
+
+export default function Home() {
   return (
-    <div className="flex flex-col items-center justify-center h-screen">
-        <Logout>
-        <Button>Logout</Button>
-      </Logout>
-    </div>
-  );
+    <Suspense fallback={null}>
+      <HomeRedirect />
+    </Suspense>
+  )
 }
