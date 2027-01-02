@@ -2,20 +2,22 @@
 import React from 'react'
 import { signOut } from '@/lib/auth-client';
 import { useRouter } from 'next/navigation';
-import { router } from 'better-auth/api';
 
-const logout = ({ children, className }: { children: React.ReactNode, className?: string }) => {
+const Logout = ({ children, onClick, ...props }: React.ComponentProps<"span">) => {
     const router = useRouter();
     return (
-        <span className={className} onClick={() => signOut({
-            fetchOptions: {
-                onSuccess: () => {
-                    router.push("/login")
+        <span {...props} onClick={(event) => {
+            onClick?.(event)
+            signOut({
+                fetchOptions: {
+                    onSuccess: () => {
+                        router.push("/login")
+                    }
                 }
-            }
-    })}>
-        {children}
-    </span >
-  )
+            })
+        }}>
+            {children}
+        </span>
+    )
 }
-export default logout
+export default Logout
